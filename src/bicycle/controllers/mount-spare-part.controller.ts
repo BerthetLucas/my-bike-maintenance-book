@@ -1,8 +1,15 @@
-import { Body, Controller, Post, Param } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Post,
+  Param,
+  BadRequestException,
+} from '@nestjs/common';
 import { BicycleRequestDto } from '../dto/bicycle-request.dto';
 import { MountSparePartsDto } from '../dto/mount-spare-part.dto';
 import { MountSparePartUseCase } from '../usecases/mount-spare-part.usecase';
 import { MountSparePartMapper } from '../mappers/mount-spare-part.mapper';
+import { SparePartsInconsistencyError } from 'src/domain/bicycle/errors/spare-parts-inconsistency.error';
 
 @Controller('bicycles')
 export class MountSparePartsController {
@@ -20,6 +27,15 @@ export class MountSparePartsController {
       this.mapper.fromDto(s),
     );
 
-    await this.mountSparePartUseCase.execute(id, spareParts);
+    try {
+      await this.mountSparePartUseCase.execute(id, spareParts);
+    } catch (error) {
+      if (error instanceof SparePartsInconsistencyError) {
+        throw new BadRequestException(
+          'Les informations de pièces ne sont pas conformes',
+        );
+      }
+      throw error;
+    }
   }
 }

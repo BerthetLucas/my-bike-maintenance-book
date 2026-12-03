@@ -19,22 +19,15 @@ export class GetBicycleUseCase {
 
   async execute(id: string): Promise<GetBicycleUseCaseOutPut> {
     const bicycle = await this.bicycleRepository.getById(id);
+    // Possible de faire un repository dédié au use-case dans un objectif de performance
     const brand = await this.brandRepository.getOne(bicycle.model.brandId);
-    const brands = await this.brandRepository.getAll();
 
     const spareParts = bicycle.getSpareParts();
 
-    const sparePartsBrands: Brand[] = [];
+    const sparePartBrandsIds = spareParts.map((sp) => sp.getBrandId());
 
-    spareParts.map((s) => {
-      const sparePartBrand = brands.find((b) => b.id === s.getBrandId());
-
-      if (!sparePartBrand) {
-        throw new Error('This part has no brand');
-      }
-
-      sparePartsBrands.push(sparePartBrand);
-    });
+    const sparePartsBrands =
+      await this.brandRepository.getByIds(sparePartBrandsIds);
 
     return { bicycle, brand, sparePartsBrands };
   }

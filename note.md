@@ -62,3 +62,9 @@ On pourrait enchainer les actions d'update dans le repository MAIS la transactio
 TODO: `POST /brands` et `POST /bicycles-models` doivent renvoyer `{ id }` (actuellement `void`) pour que le front puisse sélectionner direct la marque / le modèle créé
 
 TODO: Mount d'une pièce au-delà de la limite (ex: 2e chaîne) renvoie un 500 "Internal server error" → renvoyer une 4xx (400/409/422) avec un message clair
+
+--> Next time
+
+TODO : Gestion des erreurs HTTP dans les controllers en remontant une instance d'erreur domaine puis le bon code HTTP
+TODO : Gestion des erreurs domaines
+TODO : Préparer queue --> Préparer une app qui permet la gestion des marques --> Créer et stocker des marques
