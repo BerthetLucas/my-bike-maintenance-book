@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  NotFoundException,
   Body,
   Controller,
   Param,
@@ -10,6 +11,7 @@ import { AddKmDto } from '../dto/add-km.dto';
 import { AddKmMapper } from '../mappers/add-km.mapper';
 import { AddKmUseCase } from '../usecases/add-km.usecase';
 import { NegativeDistanceError } from 'src/domain/bicycle/errors/negative-distance.error';
+import { BicycleNotFoundError } from 'src/domain/bicycle/errors/bicycle-not-found.error';
 
 @Controller('bicycles')
 export class AddKmController {
@@ -29,6 +31,9 @@ export class AddKmController {
         throw new BadRequestException(
           'It is not possible to add a negative distance',
         );
+      }
+      if (error instanceof BicycleNotFoundError) {
+        throw new NotFoundException('This bicycle could not be found');
       }
       throw error;
     }

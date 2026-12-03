@@ -42,10 +42,6 @@ export class BicycleRepository {
       orderBy: { name: 'asc' },
     });
 
-    if (!bicyclesRows) {
-      throw new BicycleNotFoundError('No bicycles available');
-    }
-
     return bicyclesRows.map((b) =>
       this.bicycleMapper.toDomain({
         bicycle: b,

@@ -11,6 +11,7 @@ import { ReplaceSparePartDto } from '../dto/replace-spare-part.dto';
 import { ReplaceSparePartMapper } from '../mappers/replace-spare-part.mapper';
 import { SparePartRequestDto } from '../dto/spare-part-request.dto';
 import { SparePartReplacementInconsistencyError } from 'src/domain/bicycle/errors/spare-part-replacement-inconsistency.error';
+import { BicycleNotFoundError } from 'src/domain/bicycle/errors/bicycle-not-found.error';
 
 @Controller('bicycles')
 export class ReplaceSparePartController {
@@ -34,6 +35,9 @@ export class ReplaceSparePartController {
         throw new NotFoundException(
           'The part you want to change does not exist or can not be replace',
         );
+      }
+      if (error instanceof BicycleNotFoundError) {
+        throw new NotFoundException('This bicycle could not be found');
       }
       throw error;
     }
