@@ -1,5 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { DrizzleNewSparePart, DrizzleSparePart } from 'src/db/schema';
+import { SparePartUnknownTypeError } from 'src/domain/bicycle/errors/spare-part-unknown-type.error';
+import { TireMissingInformationsError } from 'src/domain/bicycle/errors/tire-missing-informations.error';
 import { Brake } from 'src/domain/spare-part/brake';
 import { Chain } from 'src/domain/spare-part/chain';
 import { SparePart } from 'src/domain/spare-part/spare-part';
@@ -30,7 +32,9 @@ export class DrizzleSparePartMapper {
     }
 
     if (recommendedPressure === null || !season) {
-      throw new Error('A tire must have a recommendedPressure and a season');
+      throw new TireMissingInformationsError(
+        'A tire must have a recommendedPressure and a season',
+      );
     }
     return new Tire({
       id,
@@ -72,6 +76,6 @@ export class DrizzleSparePartMapper {
       return { ...common, type: 'Chain' };
     }
 
-    throw new Error('Unknown spare part type');
+    throw new SparePartUnknownTypeError('Unknown spare part type');
   }
 }
