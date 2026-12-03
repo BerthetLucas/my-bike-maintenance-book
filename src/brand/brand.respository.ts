@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import type { DB } from '../index';
 import { InjectDb } from 'src/db/db.provider';
 import { brand } from 'src/db/schema';
-import { eq } from 'drizzle-orm';
+import { eq, inArray } from 'drizzle-orm';
 import { NewBrand } from './models/new-brand.model';
 import { DrizzleBrandMapper } from './mappers/drizzle-brand.mapper';
 import { CreateBrandMapper } from './mappers/create-brand.mapper';
@@ -36,6 +36,15 @@ export class BrandRepository {
 
   async getAll() {
     const brands = await this.db.select().from(brand);
+
+    return brands.map((b) => this.brandMapper.toDomain(b));
+  }
+
+  async getByIds(ids: string[]) {
+    const brands = await this.db
+      .select()
+      .from(brand)
+      .where(inArray(brand.id, ids));
 
     return brands.map((b) => this.brandMapper.toDomain(b));
   }

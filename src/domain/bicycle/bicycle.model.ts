@@ -109,6 +109,7 @@ export class Bicycle {
 
     this.spareParts = this.spareParts.filter((sp) => sp !== sparePartToReplace);
 
-    this.mountSparePart([newSparePart]);
+    this.spareParts.push(newSparePart);
+    this.validate();
   }
 }
