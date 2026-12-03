@@ -32,7 +32,7 @@ export class MountSparePartsController {
     } catch (error) {
       if (error instanceof SparePartsInconsistencyError) {
         throw new BadRequestException(
-          'Les informations de pièces ne sont pas conformes',
+          'Informations to construct spare part are not correct',
         );
       }
       throw error;
