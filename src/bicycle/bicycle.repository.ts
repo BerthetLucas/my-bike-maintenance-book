@@ -11,6 +11,7 @@ import { DrizzleBicycleMapper } from './mappers/drizzle-bicycle.mapper';
 import { Bicycle } from 'src/domain/bicycle/bicycle.model';
 import { DrizzleSparePartMapper } from 'src/spare-part/mappers/drizzle-spare-part-mapper';
 import { and, eq, notInArray } from 'drizzle-orm';
+import { BicycleNotFoundError } from 'src/domain/bicycle/errors/bicycle-not-found.error';
 
 @Injectable()
 export class BicycleRepository {
@@ -66,7 +67,7 @@ export class BicycleRepository {
     });
 
     if (!bicycleRow) {
-      throw new Error('This bicycle id does not exist');
+      throw new BicycleNotFoundError('This bicycle id does not exist');
     }
 
     return this.bicycleMapper.toDomain({
