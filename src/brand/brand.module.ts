@@ -25,6 +25,11 @@ import { CreateBrandMapper } from './mappers/create-brand.mapper';
     GetAllBrandController,
     CreateBrandController,
   ],
-  exports: [BrandRepository, DrizzleBrandMapper],
+  exports: [
+    BrandRepository,
+    DrizzleBrandMapper,
+    CreateBrandMapper,
+    CreateBrandUseCase,
+  ],
 })
 export class BrandModule {}

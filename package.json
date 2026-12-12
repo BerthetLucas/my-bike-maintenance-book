@@ -19,10 +19,12 @@
     "studio": "drizzle-kit studio"
   },
   "dependencies": {
+    "@aws-sdk/client-sqs": "^3.1189.0",
     "@nestjs/common": "^11.0.1",
     "@nestjs/config": "^12.0.0",
     "@nestjs/core": "^11.0.1",
     "@nestjs/platform-express": "^11.0.1",
+    "@ssut/nestjs-sqs": "^3.0.1",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.15.1",
     "date-fns": "^4.4.0",
