@@ -1,12 +1,12 @@
 import { Type } from 'class-transformer';
 import { Equals, ValidateNested } from 'class-validator';
-import { CreateNewBrandRequestDto } from 'src/brand/dto/create-new-brand-request.dto';
+import { BrandCreatedEventDataDto } from './brand-created-event-data.dto';
 
 export class BrandCreatedEventDto {
   @Equals('brand.created')
   type!: 'brand.created';
 
   @ValidateNested()
-  @Type(() => CreateNewBrandRequestDto)
-  data!: CreateNewBrandRequestDto;
+  @Type(() => BrandCreatedEventDataDto)
+  data!: BrandCreatedEventDataDto;
 }

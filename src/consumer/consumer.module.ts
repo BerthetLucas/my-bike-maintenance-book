@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { ConsumerService } from './consumer.service';
 import { SqsModule } from '@ssut/nestjs-sqs';
 import { BrandModule } from 'src/brand/brand.module';
+import { BrandCreatedEventMapper } from './mappers/brand-created-event.mapper';
 
 @Module({
   imports: [
@@ -20,6 +21,6 @@ import { BrandModule } from 'src/brand/brand.module';
     }),
     BrandModule,
   ],
-  providers: [ConsumerService],
+  providers: [ConsumerService, BrandCreatedEventMapper],
 })
 export class ConsumerModule {}

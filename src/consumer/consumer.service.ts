@@ -3,9 +3,9 @@ import { SqsConsumerEventHandler, SqsMessageHandler } from '@ssut/nestjs-sqs';
 import type { Message } from '@aws-sdk/client-sqs';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
-import { CreateBrandMapper } from 'src/brand/mappers/create-brand.mapper';
 import { CreateBrandUseCase } from 'src/brand/usecases/create-brand.usecase';
 import { BrandCreatedEventDto } from './dto/brand-created-event.dto';
+import { BrandCreatedEventMapper } from './mappers/brand-created-event.mapper';
 
 @Injectable()
 export class ConsumerService {
@@ -13,7 +13,7 @@ export class ConsumerService {
 
   constructor(
     private readonly createBrandUseCase: CreateBrandUseCase,
-    private readonly createBrandMapper: CreateBrandMapper,
+    private readonly brandCreatedEventMapper: BrandCreatedEventMapper,
   ) {}
 
   @SqsMessageHandler('queue-test', false)
@@ -38,10 +38,8 @@ export class ConsumerService {
         return;
       }
 
-      const newBrand = dto.data;
-
       await this.createBrandUseCase.execute(
-        this.createBrandMapper.fromDto(newBrand),
+        this.brandCreatedEventMapper.toDomain(dto.data),
       );
     }
   }

@@ -19,7 +19,10 @@ export class BrandRepository {
   async create(newBrand: NewBrand) {
     const brandToInsert = this.createBrandMapper.fromDomain(newBrand);
 
-    return await this.db.insert(brand).values(brandToInsert);
+    return await this.db
+      .insert(brand)
+      .values(brandToInsert)
+      .onConflictDoNothing({ target: brand.id });
   }
 
   async getOne(id: string): Promise<Brand> {

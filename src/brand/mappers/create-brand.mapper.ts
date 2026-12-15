@@ -13,6 +13,7 @@ export class CreateBrandMapper {
 
   fromDomain(brand: NewBrand): DrizzleNewBrand {
     return {
+      id: brand.id,
       name: brand.name,
       sparePartOnly: brand.sparePartOnly,
       bicycleOnly: brand.bicycleOnly,
