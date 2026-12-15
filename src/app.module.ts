@@ -6,6 +6,7 @@ import { BicycleModule } from './bicycle/bicycle.module';
 import { BicycleModelModule } from './bicycle-model/bicycle-model.module';
 import { BrandModule } from './brand/brand.module';
 import { SparePartModule } from './spare-part/spare-part.module';
+import { ConsumerModule } from './consumer/consumer.module';
 
 @Module({
   imports: [
@@ -17,6 +18,7 @@ import { SparePartModule } from './spare-part/spare-part.module';
     BicycleModelModule,
     BrandModule,
     SparePartModule,
+    ConsumerModule,
   ],
   providers: [
     {
