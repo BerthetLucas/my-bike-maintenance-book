@@ -7,6 +7,7 @@ import { CreateBrandUseCase } from 'src/brand/usecases/create-brand.usecase';
 import { BrandCreatedEventDto } from './dto/brand-created-event.dto';
 import { BrandCreatedEventMapper } from './mappers/brand-created-event.mapper';
 import { DeleteBrandUseCase } from 'src/brand/usecases/delete-brand.usecase';
+import { BrandDeletedEventDto } from './dto/brand-deleted-event.dto';
 
 @Injectable()
 export class ConsumerService {
@@ -22,8 +23,6 @@ export class ConsumerService {
   async handleMessage(message: Message) {
     let raw: unknown;
 
-    console.log(message);
-
     try {
       raw = JSON.parse(message.Body ?? '');
     } catch {
@@ -31,7 +30,22 @@ export class ConsumerService {
       return;
     }
 
-    const dto = plainToInstance(BrandCreatedEventDto, raw);
+    let dto: BrandCreatedEventDto | BrandDeletedEventDto;
+
+    if (
+      typeof raw === 'object' &&
+      raw !== null &&
+      'type' in raw &&
+      raw.type === 'string'
+    ) {
+      if (raw.type === 'brand.created') {
+        dto = plainToInstance(BrandCreatedEventDto, raw);
+      }
+
+      if (raw.type === 'brand.deleted') {
+        dto = plainToInstance(BrandDeletedEventDto, raw);
+      }
+    }
 
     if (dto.type === 'brand.created') {
       const errors = await validate(dto);
