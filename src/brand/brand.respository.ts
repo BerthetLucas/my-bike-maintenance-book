@@ -1,12 +1,13 @@
 import { Injectable } from '@nestjs/common';
 import type { DB } from '../index';
 import { InjectDb } from 'src/db/db.provider';
-import { brand } from 'src/db/schema';
+import { brand as brandTable } from 'src/db/schema';
 import { eq, inArray } from 'drizzle-orm';
 import { NewBrand } from './models/new-brand.model';
 import { DrizzleBrandMapper } from './mappers/drizzle-brand.mapper';
 import { CreateBrandMapper } from './mappers/create-brand.mapper';
 import { Brand } from 'src/domain/brand/brand.model';
+import { BrandNotFoundError } from 'src/domain/brand/brand-not-found.error';
 
 @Injectable()
 export class BrandRepository {
@@ -20,13 +21,16 @@ export class BrandRepository {
     const brandToInsert = this.createBrandMapper.fromDomain(newBrand);
 
     return await this.db
-      .insert(brand)
+      .insert(brandTable)
       .values(brandToInsert)
-      .onConflictDoNothing({ target: brand.id });
+      .onConflictDoNothing({ target: brandTable.id });
   }
 
   async getOne(id: string): Promise<Brand> {
-    const [row] = await this.db.select().from(brand).where(eq(brand.id, id));
+    const [row] = await this.db
+      .select()
+      .from(brandTable)
+      .where(eq(brandTable.id, id));
 
     if (!row) {
       throw new Error('This brand id does not exist');
@@ -38,7 +42,7 @@ export class BrandRepository {
   }
 
   async getAll() {
-    const brands = await this.db.select().from(brand);
+    const brands = await this.db.select().from(brandTable);
 
     return brands.map((b) => this.brandMapper.toDomain(b));
   }
@@ -46,9 +50,21 @@ export class BrandRepository {
   async getByIds(ids: string[]) {
     const brands = await this.db
       .select()
-      .from(brand)
-      .where(inArray(brand.id, ids));
+      .from(brandTable)
+      .where(inArray(brandTable.id, ids));
 
     return brands.map((b) => this.brandMapper.toDomain(b));
+  }
+
+  async delete(id: string) {
+    const brand = await this.db.query.brand.findFirst({
+      where: { id },
+    });
+
+    if (!brand) {
+      throw new BrandNotFoundError('this brand does not exist');
+    }
+
+    await this.db.delete(brandTable).where(eq(brandTable.id, id)).execute();
   }
 }

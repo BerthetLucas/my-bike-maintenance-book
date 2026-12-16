@@ -1,10 +1,10 @@
 import { Type } from 'class-transformer';
-import { Equals, ValidateNested } from 'class-validator';
+import { IsIn, ValidateNested } from 'class-validator';
 import { BrandCreatedEventDataDto } from './brand-created-event-data.dto';
 
 export class BrandCreatedEventDto {
-  @Equals('brand.created')
-  type!: 'brand.created';
+  @IsIn(['brand.created', 'brand.deleted'])
+  type!: 'brand.created' | 'brand.deleted';
 
   @ValidateNested()
   @Type(() => BrandCreatedEventDataDto)

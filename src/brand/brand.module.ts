@@ -9,12 +9,14 @@ import { CreateBrandController } from './controllers/create-brand.controller';
 import { BrandMapper } from './mappers/brand.mapper';
 import { DrizzleBrandMapper } from './mappers/drizzle-brand.mapper';
 import { CreateBrandMapper } from './mappers/create-brand.mapper';
+import { DeleteBrandUseCase } from './usecases/delete-brand.usecase';
 
 @Module({
   providers: [
     GetOneBrandUseCase,
     GetAllBrandUseCase,
     CreateBrandUseCase,
+    DeleteBrandUseCase,
     BrandRepository,
     BrandMapper,
     CreateBrandMapper,
@@ -30,6 +32,7 @@ import { CreateBrandMapper } from './mappers/create-brand.mapper';
     DrizzleBrandMapper,
     CreateBrandMapper,
     CreateBrandUseCase,
+    DeleteBrandUseCase,
   ],
 })
 export class BrandModule {}
